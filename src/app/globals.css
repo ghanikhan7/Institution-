@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #faf8f4;
+  --ivory-soft: #f3efe7;
+  --ivory-card: #ffffff;
+  --navy: #0d1b2a;
+  --navy-soft: #172a40;
+  --gold: #b38b4d;
+  --gold-soft: #c9a66b;
+  --gold-wash: #f5efe2;
+  --ink: #1a2430;
+  --ink-muted: #5a6573;
+  --border-warm: #e5dfd3;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ivory);
+    color: var(--ink);
+  }
+
+  body {
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-family: var(--font-sans-en), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-sans-ar), system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif-en), Georgia, serif;
+}
+
+html[dir="rtl"] .font-display {
+  font-family: var(--font-serif-ar), var(--font-sans-ar), serif;
+}
+
+/* Subtle editorial reveal animation */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Refined focus ring */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Subtle architectural divider */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border-warm) 15%,
+    var(--border-warm) 85%,
+    transparent
+  );
+}
